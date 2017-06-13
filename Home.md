@@ -67,4 +67,8 @@ public class DoDoContact {
  
     }
 }
+
+客户端的调用：
+DoDoContact ddc = new DoDoContact.Builder("Ace").age(10)
+                .address("beijing").build();
 ````
