@@ -14,8 +14,8 @@ Caused by: java.lang.IllegalArgumentException: Comparison method violates its ge
 造成这种异常的原因是：使用了jdk 1.7的比较器并且违反了比较规则
 
 
-###jdk 1.6
-````java
+### jdk 1.6
+
 Sorts the specified array of objects according to the order induced by the specified comparator. All elements in the array must be mutually comparable by the specified comparator (that is, c.compare(e1, e2) must not throw a ClassCastException for any elements e1 and e2 in the array).
 This sort is guaranteed to be stable: equal elements will not be reordered as a result of the sort.
 The sorting algorithm is a modified mergesort (in which the merge is omitted if the highest element in the low sublist is less than the lowest element in the high sublist). This algorithm offers guaranteed n*log(n) performance.
@@ -25,6 +25,7 @@ c the comparator to determine the order of the array. A null value indicates tha
 Throws:
 java.lang.ClassCastException if the array contains elements that are not mutually comparable using the specified comparator.
 
+````java
 1217
 1218    public static <T> void More ...sort(T[] a, Comparator<? super T> c) {
 1219        T[] aux = (T[])a.clone();
@@ -33,7 +34,7 @@ java.lang.ClassCastException if the array contains elements that are not mutuall
 1222        else
 1223            mergeSort(aux, a, 0, a.length, 0, c);
 1224    }
-
+````
 
 Compares its two arguments for order. Returns a negative integer, zero, or a positive integer as the first argument is less than, equal to, or greater than the second.
 In the foregoing description, the notation sgn(expression) designates the mathematical signum function, which is defined to return one of -1, 0, or 1 according to whether the value of expression is negative, zero or positive.
@@ -49,6 +50,7 @@ a negative integer, zero, or a positive integer as the first argument is less th
 Throws:
 java.lang.ClassCastException if the arguments' types prevent them from being compared by this comparator.
 
+````java
 136
 137    int More ...compare(T o1, T o2);
 ````
