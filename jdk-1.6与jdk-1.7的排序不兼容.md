@@ -123,3 +123,5 @@ java.lang.IllegalArgumentException (optional) if the comparator is found to viol
 2.System.setProperty("java.util.Arrays.useLegacyMergeSort", "true");
 
 3.按照规定的比较规则进行值的返回
+
+对这个问题解释比较好的blog: http://blog.csdn.net/sells2012/article/details/18947849
