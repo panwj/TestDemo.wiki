@@ -8,3 +8,7 @@ If the previous behavior is desired, you can use the new system property, java.u
 to restore previous mergesort behavior.  
 Nature of Incompatibility: behavioral  
 RFE: 6804124  
+
+抛出的异常：
+Caused by: java.lang.IllegalArgumentException: Comparison method violates its general contract!
+造成这种异常的原因是：使用了jdk 1.7的比较器并且违反了比较规则
