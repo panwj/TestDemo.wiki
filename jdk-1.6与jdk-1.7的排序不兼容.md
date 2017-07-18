@@ -9,10 +9,11 @@ to restore previous mergesort behavior.
 Nature of Incompatibility: behavioral  
 RFE: 6804124  
 
+描述的意思是说，java.util.Arrays.sort(java.util.Collections.sort调用的也是此方法)方法中的排序算法在JDK7中已经被替换了。如果违法了比较的约束新的排序算法也许会抛出llegalArgumentException异常。JDK6中的实现则忽略了这种情况
+
 抛出的异常：
 Caused by: java.lang.IllegalArgumentException: Comparison method violates its general contract!
-造成这种异常的原因是：使用了jdk 1.7的比较器并且违反了比较规则
-
+因为：java版本问题，java1.7使用TimSort，而TimSort发现comparable违反Comparable contract会抛出
 
 ### jdk 1.6
 
@@ -22,6 +23,7 @@ The sorting algorithm is a modified mergesort (in which the merge is omitted if 
 Parameters:
 a the array to be sorted
 c the comparator to determine the order of the array. A null value indicates that the elements' natural ordering should be used.
+
 Throws:
 java.lang.ClassCastException if the array contains elements that are not mutually comparable using the specified comparator.
 
@@ -115,3 +117,9 @@ java.lang.IllegalArgumentException (optional) if the comparator is found to viol
 659             TimSort.sort(a, c);
 660     }
 ````
+
+1.JVM加入如下参数-Djava.util.Arrays.useLegacyMergeSort=true，表示使用JDK6的排序算法
+
+2.System.setProperty("java.util.Arrays.useLegacyMergeSort", "true");
+
+3.按照规定的比较规则进行值的返回
