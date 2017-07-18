@@ -59,3 +59,59 @@ java.lang.ClassCastException if the arguments' types prevent them from being com
 136
 137    int More ...compare(T o1, T o2);
 ````
+
+### jdk1.7
+
+Sorts the specified list according to the order induced by the specified comparator. All elements in the list must be mutually comparable using the specified comparator (that is, c.compare(e1, e2) must not throw a ClassCastException for any elements e1 and e2 in the list).
+This sort is guaranteed to be stable: equal elements will not be reordered as a result of the sort.
+The specified list must be modifiable, but need not be resizable.
+Implementation note: This implementation is a stable, adaptive, iterative mergesort that requires far fewer than n lg(n) comparisons when the input array is partially sorted, while offering the performance of a traditional mergesort when the input array is randomly ordered. If the input array is nearly sorted, the implementation requires approximately n comparisons. Temporary storage requirements vary from a small constant for nearly sorted input arrays to n/2 object references for randomly ordered input arrays.
+The implementation takes equal advantage of ascending and descending order in its input array, and can take advantage of ascending and descending order in different parts of the same input array. It is well-suited to merging two or more sorted arrays: simply concatenate the arrays and sort the resulting array.
+The implementation was adapted from Tim Peters's list sort for Python ( TimSort). It uses techiques from Peter McIlroy's "Optimistic Sorting and Information Theoretic Complexity", in Proceedings of the Fourth Annual ACM-SIAM Symposium on Discrete Algorithms, pp 467-474, January 1993.
+This implementation dumps the specified list into an array, sorts the array, and iterates over the list resetting each element from the corresponding position in the array. This avoids the n2 log(n) performance that would result from attempting to sort a linked list in place.
+
+Parameters:
+list the list to be sorted.
+c the comparator to determine the order of the list. A null value indicates that the elements' natural ordering should be used.
+
+Throws:
+java.lang.ClassCastException if the list contains elements that are not mutually comparable using the specified comparator.
+java.lang.UnsupportedOperationException if the specified list's list-iterator does not support the set operation.
+java.lang.IllegalArgumentException (optional) if the comparator is found to violate the Comparator contract
+
+````java
+214 
+215     public static <T> void More ...sort(List<T> list, Comparator<? super T> c) {
+216         Object[] a = list.toArray();
+217         Arrays.sort(a, (Comparator)c);
+218         ListIterator i = list.listIterator();
+219         for (int j=0; j<a.length; j++) {
+220             i.next();
+221             i.set(a[j]);
+222         }
+223     }
+````
+
+Sorts the specified array of objects according to the order induced by the specified comparator. All elements in the array must be mutually comparable by the specified comparator (that is, c.compare(e1, e2) must not throw a ClassCastException for any elements e1 and e2 in the array).
+This sort is guaranteed to be stable: equal elements will not be reordered as a result of the sort.
+Implementation note: This implementation is a stable, adaptive, iterative mergesort that requires far fewer than n lg(n) comparisons when the input array is partially sorted, while offering the performance of a traditional mergesort when the input array is randomly ordered. If the input array is nearly sorted, the implementation requires approximately n comparisons. Temporary storage requirements vary from a small constant for nearly sorted input arrays to n/2 object references for randomly ordered input arrays.
+The implementation takes equal advantage of ascending and descending order in its input array, and can take advantage of ascending and descending order in different parts of the the same input array. It is well-suited to merging two or more sorted arrays: simply concatenate the arrays and sort the resulting array.
+The implementation was adapted from Tim Peters's list sort for Python ( TimSort). It uses techiques from Peter McIlroy's "Optimistic Sorting and Information Theoretic Complexity", in Proceedings of the Fourth Annual ACM-SIAM Symposium on Discrete Algorithms, pp 467-474, January 1993.
+
+Parameters:
+a the array to be sorted
+c the comparator to determine the order of the array. A null value indicates that the elements' natural ordering should be used.
+
+Throws:
+java.lang.ClassCastException if the array contains elements that are not mutually comparable using the specified comparator
+java.lang.IllegalArgumentException (optional) if the comparator is found to violate the Comparator contract
+
+````java
+654 
+655     public static <T> void More ...sort(T[] a, Comparator<? super T> c) {
+656         if (LegacyMergeSort.userRequested)
+657             legacyMergeSort(a, c);
+658         else
+659             TimSort.sort(a, c);
+660     }
+````
