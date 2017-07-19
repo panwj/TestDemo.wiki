@@ -118,6 +118,36 @@ java.lang.IllegalArgumentException (optional) if the comparator is found to viol
 660     }
 ````
 
+### 测试数据
+````java
+int[] sample = new int[]
+                {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,1,0,-2,0,0,0,0};
+        List<Song> list = new ArrayList<>();
+        for (int i=0; i < sample.length - 1; i++) {
+            Song song = new Song();
+            song.mDateAdded = sample[i];
+            list.add(song);
+        }
+        AppUtil.sortAudioList(list);
+
+public static void sortAudioList(List<Song> list) {
+//        System.setProperty("java.util.Arrays.useLegacyMergeSort", "true");
+        Collections.sort(list, new Comparator<Song>() {
+            @Override
+            public int compare(Song lhs, Song rhs) {
+                if (lhs.mDateAdded > rhs.mDateAdded) {
+                    return -1;
+                } else if (lhs.mDateAdded < rhs.mDateAdded) {
+                    return 1;
+                } else {
+                    return 0;
+                }
+            }
+        });
+    }
+````
+
 1.JVM加入如下参数-Djava.util.Arrays.useLegacyMergeSort=true，表示使用JDK6的排序算法
 
 2.System.setProperty("java.util.Arrays.useLegacyMergeSort", "true");
