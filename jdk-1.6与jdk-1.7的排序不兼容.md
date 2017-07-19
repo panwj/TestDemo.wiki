@@ -12,7 +12,15 @@ RFE: 6804124
 描述的意思是说，java.util.Arrays.sort(java.util.Collections.sort调用的也是此方法)方法中的排序算法在JDK7中已经被替换了。如果违法了比较的约束新的排序算法也许会抛出llegalArgumentException异常。JDK6中的实现则忽略了这种情况
 
 抛出的异常：
+````java
 Caused by: java.lang.IllegalArgumentException: Comparison method violates its general contract!
+                                                       at java.util.TimSort.mergeLo(TimSort.java:761)
+                                                       at java.util.TimSort.mergeAt(TimSort.java:497)
+                                                       at java.util.TimSort.mergeCollapse(TimSort.java:424)
+                                                       at java.util.TimSort.sort(TimSort.java:210)
+                                                       at java.util.Arrays.sort(Arrays.java:1998)
+                                                       at java.util.Collections.sort(Collections.java:1900)
+````
 因为：java版本问题，java1.7使用TimSort，而TimSort发现comparable违反Comparable contract会抛出
 
 ### jdk 1.6
