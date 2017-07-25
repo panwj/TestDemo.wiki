@@ -1,3 +1,4 @@
+_**android 5.0录屏步骤如下：**_
 ###  1 申请权限
 在 AndroidManifest 中添加权限
 ````java
@@ -93,3 +94,33 @@ public boolean startRecord() {
 ````
 
 事例源码 ： https://github.com/GLGJing/ScreenRecorder.git
+
+### MediaRecorder  api 一些方法详解
+````java
+setPreviewDisplay(Surface sv)//设置使用哪个SurfaceView来显示视频预览。
+````
+
+````java
+setOrientationHint(int degrees)//设置输出的视频播放的方向提示。
+````
+
+````java
+setVideoEncoder(int video_encoder)//设置所录制视频的编码格式。
+````
+
+````java
+setVideoEncodingBitRate(int bitRate)//设置所录制视频的编码位率。
+````
+
+````java
+setVideoFrameRate(int rate)//设置录制视频的捕获帧速率。
+````
+
+````java
+setVideoSize(int width, int height)//设置要拍摄的宽度和视频的高度。
+````
+
+````java
+	
+setVideoSource(int video_source)//设置用于录制的视频来源。
+````
