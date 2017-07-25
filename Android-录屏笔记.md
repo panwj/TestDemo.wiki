@@ -127,3 +127,23 @@ e需要权衡的因素较多，主要包括三方面：MediaRecorder支持的录
 	
 setVideoSource(int video_source)//设置用于录制的视频来源。
 ````
+
+````java
+ private void getProfileInfo() {
+    CamcorderProfile camcorderProfile = CamcorderProfile.get(CamcorderProfile.QUALITY_HIGH);
+    if (camcorderProfile != null) {
+      int profileHeight = camcorderProfile.videoFrameHeight;
+      int profileWidth = camcorderProfile.videoFrameWidth;
+      int profileCodec = camcorderProfile.videoCodec;
+      int profileFrameRate = camcorderProfile.videoFrameRate;
+      int profileBitRate = camcorderProfile.videoBitRate;
+      int profileFormat =  camcorderProfile.fileFormat;
+      int profileQuality = camcorderProfile.quality;
+
+      Log.d("zzz", "profileHeight = " + profileHeight + "\n profileWidth = " + profileWidth
+              + "\n profileCodec = " + profileCodec + "\n profileFrameRate = " + profileFrameRate
+              + "\n profileBitRate = " + profileBitRate + "\n profileFormat = " + profileFormat
+              + "\n profileQuality = " + profileQuality );
+    }
+  }
+
