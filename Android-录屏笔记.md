@@ -128,6 +128,9 @@ e需要权衡的因素较多，主要包括三方面：MediaRecorder支持的录
 setVideoSource(int video_source)//设置用于录制的视频来源。
 ````
 
+### CamcorderProfile
+CamcorderProfile contains two tracks: one for audio and one for video.
+手机预定义的一些参数（媒体配置参数）：predefined camcorder profile settings for camcorder applications.These settings are read-only.
 ````java
  private void getProfileInfo() {
     CamcorderProfile camcorderProfile = CamcorderProfile.get(CamcorderProfile.QUALITY_HIGH);
@@ -139,6 +142,7 @@ setVideoSource(int video_source)//设置用于录制的视频来源。
       int profileBitRate = camcorderProfile.videoBitRate;
       int profileFormat =  camcorderProfile.fileFormat;
       int profileQuality = camcorderProfile.quality;
+      ...
 
       Log.d("zzz", "profileHeight = " + profileHeight + "\n profileWidth = " + profileWidth
               + "\n profileCodec = " + profileCodec + "\n profileFrameRate = " + profileFrameRate
@@ -146,4 +150,4 @@ setVideoSource(int video_source)//设置用于录制的视频来源。
               + "\n profileQuality = " + profileQuality );
     }
   }
-
+````
