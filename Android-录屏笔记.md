@@ -152,6 +152,17 @@ CamcorderProfile contains two tracks: one for audio and one for video.
   }
 
 MediaRecorder 源码中设置预定义Profile，在实现时可以不用设置输出格式，编码率等，具体可以查看源码
+
+/**
+     * Uses the settings from a CamcorderProfile object for recording. This method should
+     * be called after the video AND audio sources are set, and before setOutputFile().
+     * If a time lapse CamcorderProfile is used, audio related source or recording
+     * parameters are ignored.
+     *
+     * @param profile the CamcorderProfile to use
+     * @see android.media.CamcorderProfile
+     */
+
 public void More ...setProfile(CamcorderProfile profile) {
 396         setOutputFormat(profile.fileFormat);
 397         setVideoFrameRate(profile.videoFrameRate);
