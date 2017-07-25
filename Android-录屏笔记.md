@@ -162,6 +162,7 @@ MediaRecorder 源码中设置预定义Profile，在实现时可以不用设置�
      * @param profile the CamcorderProfile to use
      * @see android.media.CamcorderProfile
      */
+即：该方法的调用一定要在设置source之后，设置输出文件路径之前，否则报错 ----> 状态错误
 
 public void More ...setProfile(CamcorderProfile profile) {
 396         setOutputFormat(profile.fileFormat);
