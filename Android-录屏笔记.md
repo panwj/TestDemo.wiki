@@ -150,4 +150,24 @@ CamcorderProfile contains two tracks: one for audio and one for video.
               + "\n profileQuality = " + profileQuality );
     }
   }
+
+MediaRecorder 源码中设置预定义Profile，在实现时可以不用设置输出格式，编码率等，具体可以查看源码
+public void More ...setProfile(CamcorderProfile profile) {
+396         setOutputFormat(profile.fileFormat);
+397         setVideoFrameRate(profile.videoFrameRate);
+398         setVideoSize(profile.videoFrameWidth, profile.videoFrameHeight);
+399         setVideoEncodingBitRate(profile.videoBitRate);
+400         setVideoEncoder(profile.videoCodec);
+401         if (profile.quality >= CamcorderProfile.QUALITY_TIME_LAPSE_LOW &&
+402              profile.quality <= CamcorderProfile.QUALITY_TIME_LAPSE_QVGA) {
+403             // Nothing needs to be done. Call to setCaptureRate() enables
+404             // time lapse video recording.
+405         } else {
+406             setAudioEncodingBitRate(profile.audioBitRate);
+407             setAudioChannels(profile.audioChannels);
+408             setAudioSamplingRate(profile.audioSampleRate);
+409             setAudioEncoder(profile.audioCodec);
+410         }
+411     }
+
 ````
