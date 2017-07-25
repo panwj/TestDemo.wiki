@@ -107,10 +107,12 @@ setOrientationHint(int degrees)//设置输出的视频播放的方向提示。
 ````java
 setVideoEncoder(int video_encoder)//设置所录制视频的编码格式。
 ````
+采用AudioEncoder.AAC，该设置主要是考虑其通用性、兼容性。
 
 ````java
 setVideoEncodingBitRate(int bitRate)//设置所录制视频的编码位率。
 ````
+与视频的清晰度有关，设置此参数需要权衡清晰度与文件大小的关系。太高，文件大不易传输；太低，文件清晰度低，识别率低。需要根据实际业务场景灵活调整。
 
 ````java
 setVideoFrameRate(int rate)//设置录制视频的捕获帧速率。
@@ -119,6 +121,7 @@ setVideoFrameRate(int rate)//设置录制视频的捕获帧速率。
 ````java
 setVideoSize(int width, int height)//设置要拍摄的宽度和视频的高度。
 ````
+e需要权衡的因素较多，主要包括三方面：MediaRecorder支持的录制尺寸、视频文件的大小以及兼容不同Android机型。这里采用640 * 480（微信小视频的尺寸是320*240），文件大小在500-1000kb之间，并且市面上99%以上机型支持此录制尺寸。
 
 ````java
 	
