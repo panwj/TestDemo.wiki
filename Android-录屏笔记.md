@@ -128,6 +128,26 @@ e需要权衡的因素较多，主要包括三方面：MediaRecorder支持的录
 setVideoSource(int video_source)//设置用于录制的视频来源。
 ````
 
+````java
+prepare()
+start()
+pause()//android api level 24
+release()
+reset()
+resume()//Resumes recording.   android api level 24
+stop()
+
+setProfile(CamcorderProfile profile)
+
+setOutputFormat(int output_format)
+
+setMaxDuration(int max_duration_ms)
+
+setMaxFileSize(long max_filesize_bytes)
+
+setCaptureRate(double fps)
+````
+
 ### CamcorderProfile
 CamcorderProfile contains two tracks: one for audio and one for video.
 手机预定义的一些参数（媒体配置参数）：predefined camcorder profile settings for camcorder applications.These settings are read-only.
