@@ -122,3 +122,50 @@ The canGoBack() method returns true if there is actually web page history for th
     <application> ... </application>
 </manifest>
 ````
+
+6,WebView渲染器崩溃：
+  当系统内存不足时，可能引起webview 渲染器崩溃，那么这时与该渲染器绑定的webview对象是不能重复使用的。当崩溃时有两种处理情况，可以允许程序继续执行或者不。如果继续执行，那么之前的webview对象必须从视图层次结构中删除实例，并将该实例销毁以继续执行，然后需要创建一个新的webview对象，继续加载网页（但是load相同网页也可能继续崩溃）
+
+Caution: If your app continues executing after the renderer process goes away, the associated instance of WebView cannot be reused, no matter whether the renderer process is killed or crashes. Your app must remove the instance from the view hierarchy and destroy the instance to continue executing. Your app must then create an entirely new instance of WebView to continue rendering web pages.
+
+````java
+public class MyRendererTrackingWebViewClient extends WebViewClient {
+    private WebView mWebView;
+
+    @Override
+    public boolean onRenderProcessGone(WebView view,
+            RenderProcessGoneDetail detail) {
+        if (!detail.didCrash()) {
+            // Renderer was killed because the system ran out of memory.
+            // The app can recover gracefully by creating a new WebView instance
+            // in the foreground.
+            Log.e("MY_APP_TAG", "System killed the WebView rendering process " +
+                    "to reclaim memory. Recreating...");
+
+            if (mWebView != null) {
+                ViewGroup webViewContainer =
+                        (ViewGroup) findViewById(R.id.my_web_view_container);
+                webViewContainer.removeView(mWebView);
+                mWebView.destroy();
+                mWebView = null;
+            }
+
+            // By this point, the instance variable "mWebView" is guaranteed
+            // to be null, so it's safe to reinitialize it.
+
+            return true; // The app continues executing.应用继续执行
+        }
+
+        // Renderer crashed because of an internal error, such as a memory
+        // access violation.
+        Log.e("MY_APP_TAG", "The WebView rendering process crashed!");
+
+        // In this example, the app itself crashes after detecting that the
+        // renderer crashed. If you choose to handle the crash more gracefully
+        // and allow your app to continue executing, you should 1) destroy the
+        // current WebView instance, 2) specify logic for how the app can
+        // continue executing, and 3) return "true" instead.
+        return false;
+    }
+}
+````
