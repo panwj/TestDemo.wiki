@@ -112,3 +112,13 @@ public boolean onKeyDown(int keyCode, KeyEvent event) {
 }
 The canGoBack() method returns true if there is actually web page history for the user to visit. Likewise, you can use canGoForward() to check whether there is a forward history. If you don't perform this check, then once the user reaches the end of the history, goBack() or goForward() does nothing.
 ````
+
+5, 浏览网址安全提示
+````java
+<manifest>
+    <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing"
+               android:value="true" />
+    ...
+    <application> ... </application>
+</manifest>
+````
