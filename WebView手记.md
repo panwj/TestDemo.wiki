@@ -36,6 +36,41 @@ Modifying the_** WebSettings**_, such as enabling JavaScript with setJavaScriptE
 
 Injecting Java objects into the WebView using the _**addJavascriptInterface**_(Object, String) method. This method allows you to inject Java objects into a page's JavaScript context, so that they can be accessed by JavaScript in the page.
 
+### WebView常用方法总结
+
+//与Javascript配合使用
+void addJavascriptInterface (Object object, String name)
+//webview是否有历史记录
+boolean canGoBack ()
+//webview是否可以跳转到设置页面在（历史缓存页面）
+boolean canGoBackOrForward (int steps)
+canGoForward
+//webview是否可以放大
+boolean canZoomIn ()
+//webview是否可以缩小
+boolean canZoomOut ()
+//清除缓存，true:包含磁盘文件
+void clearCache (boolean includeDiskFiles)
+//清楚历史记录
+void clearHistory ()
+void clearMatches ()
+//清除SSL证书
+clearSslPreferences
+//销毁webview
+void destroy ()
+WebSettings getSettings ()
+String getUrl ()
+void goBack ()
+void goBackOrForward (int steps)
+void goForward ()
+//String: the MIME type of the data, e.g. 'text/html'
+void loadData (String data, String mimeType, String encoding)
+void loadUrl (String url)
+void savePassword (String host, String username, String password)
+void setWebChromeClient (WebChromeClient client)
+void setWebViewClient (WebViewClient client)
+
+
 ### 注意部分
 1,JavaScript相关：如果加载的网页中包含JavaScrip，我们需要允许使用JavaScript, 例如：
 
@@ -177,3 +212,9 @@ public class MyRendererTrackingWebViewClient extends WebViewClient {
     }
 }
 ````
+
+7,全屏
+In order to support full screen — for video or other HTML content — you need to set a WebChromeClient and implement both onShowCustomView(View, WebChromeClient.CustomViewCallback) and onHideCustomView(). If the implementation of either of these two methods is missing then the web contents will not be allowed to enter full screen. Optionally you can implement getVideoLoadingProgressView() to customize the View displayed whilst a video is loading.
+
+8,WebView高度
+推荐设置WebView的高度是固定值或者march_parent,当webview的高度是march_parent时，父控件的高度不能是wrap_content,否则视图可能有问题
