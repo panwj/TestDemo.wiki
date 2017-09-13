@@ -25,7 +25,7 @@ myWebView.loadUrl("http://www.example.com");
     <uses-permission android:name="android.permission.INTERNET" />
     ...
 </manifest>
-
+````
 A WebView has several customization points where you can add your own behavior. These are:
 
 Creating and setting a _**WebChromeClient**_ subclass. This class is called when something that might impact a browser UI happens, for instance, progress updates and JavaScript alerts are sent here (see Debugging Tasks).
@@ -35,8 +35,6 @@ Creating and setting a _**WebViewClient**_ subclass. It will be called when thin
 Modifying the_** WebSettings**_, such as enabling JavaScript with setJavaScriptEnabled().
 
 Injecting Java objects into the WebView using the _**addJavascriptInterface**_(Object, String) method. This method allows you to inject Java objects into a page's JavaScript context, so that they can be accessed by JavaScript in the page.
-
-````
 
 ### 注意部分
 1,JavaScript相关：如果加载的网页中包含JavaScrip，我们需要允许使用JavaScript, 例如：
