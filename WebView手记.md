@@ -218,3 +218,55 @@ In order to support full screen — for video or other HTML content — you need
 
 8,WebView高度
 推荐设置WebView的高度是固定值或者march_parent,当webview的高度是march_parent时，父控件的高度不能是wrap_content,否则视图可能有问题
+
+9,判断 WebView 是否已经滚动到页面底端
+在View中有一个getScrollY()方法，可以返回当前可见区域的顶端距整个页面顶端的距离,也就是当前内容滚动的距离。
+还有getHeight()或者 getBottom()方法都返回当前 View 这个容器的高度
+在ViewView中还有getContentHeight() 方法可以返回整个 html 页面的高度,但并不等同于当前整个页面的高度 ,因为 WebView 有缩放功能。你可以通过如下代码来启动或关闭webview的缩放功能。
+
+mWebView.getSettings().setSupportZoom(true);
+mWebView.getSettings().setBuiltInZoomControls(true);
+所以当前整个页面的高度实际上应该是原始 html 的高度再乘上缩放比例. 因此,更正后的结果 ,准确的判断方法应该是:
+
+ // 如果已经处于底端
+if(WebView.getContentHeight*WebView.getScale() -(webvi ew.getHeight()+WebView.getScrollY())){ 
+  //XXX
+}
+
+10, WebView获取服务器中的 session 问题
+接下来我们讲如下两个问题：
+1、Android 中的 WebView 如何获取服务器页面的 jsessionid 的值
+2、Android 的 WebView 又是如何把得到的 jsessionid 的值在 set 到服务器中,一致达到他们在同一个 jsessionid 的回话中.
+其实非常非常简单，只不过是几个方法罢了:
+
+CookieManager cm = CookieManager.getInstance(); 
+cm.removeAllCookie();
+cm.getCookie(url);
+cm.setCookie(url, cookie);
+
+11, WebView清除本地cookies
+首先，要清除肯定要会添加，这里给大家提供一个工具方法：
+````java
+    /***
+     * 如果用户已经登录，则同步本地的cookie到webview中
+     */
+    public void synCookies() {
+        if (!CacheUtils.isLogin(this)) return;
+        CookieSyncManager.createInstance(this);
+        CookieManager cookieManager = CookieManager.getInstance();
+        cookieManager.setAcceptCookie(true);
+        cookieManager.removeSessionCookie();//移除
+        String cookies = PreferenceHelper.readString(this, AppConfig.COOKIE_KEY, AppConfig.COOKIE_KEY);
+        KJLoger.debug(cookies);
+        cookieManager.setCookie(url, cookies);
+        CookieSyncManager.getInstance().sync();
+    }
+````
+在使用网页版淘宝或百度登录时,WebView会自动登录上次的帐号!(因为WebView 记录了帐号和密码的cookies) 所以,需要清除 SessionCookie也是有必要的。
+那么CookieManager同样也为我们提供了清除cookie的方法 
+CookieManager.getInstance().removeSessionCookie();
+
+这里顺便说一下WebView本身也是会记录html缓存的，上一篇博客中我讲了一种通过文件操作去清理缓存的方法，后来我又发现，其实webview本身就提供了清理缓存的方法，其中参数true是指是否包括磁盘文件也一并清除，传true就和我们昨天的讲的效果是一样的了：
+
+webview.clearCache(true);
+webview.clearHistory();
