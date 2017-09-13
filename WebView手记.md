@@ -38,37 +38,57 @@ Injecting Java objects into the WebView using the _**addJavascriptInterface**_(O
 
 ### WebView常用方法总结
 
-//与Javascript配合使用
+1,//与Javascript配合使用
 void addJavascriptInterface (Object object, String name)
-//webview是否有历史记录
+
+2,//webview是否有历史记录
 boolean canGoBack ()
-//webview是否可以跳转到设置页面在（历史缓存页面）
+
+3,//webview是否可以跳转到设置页面在（历史缓存页面）
 boolean canGoBackOrForward (int steps)
 canGoForward
-//webview是否可以放大
+
+4,//webview是否可以放大
 boolean canZoomIn ()
-//webview是否可以缩小
+
+5,//webview是否可以缩小
 boolean canZoomOut ()
-//清除缓存，true:包含磁盘文件
+
+6,//清除缓存，true:包含磁盘文件
 void clearCache (boolean includeDiskFiles)
-//清楚历史记录
+
+7//清楚历史记录
 void clearHistory ()
-void clearMatches ()
-//清除SSL证书
+
+8, void clearMatches ()
+
+9, //清除SSL证书
 clearSslPreferences
-//销毁webview
+
+10, //销毁webview
 void destroy ()
-WebSettings getSettings ()
-String getUrl ()
-void goBack ()
-void goBackOrForward (int steps)
-void goForward ()
-//String: the MIME type of the data, e.g. 'text/html'
-void loadData (String data, String mimeType, String encoding)
-void loadUrl (String url)
-void savePassword (String host, String username, String password)
-void setWebChromeClient (WebChromeClient client)
-void setWebViewClient (WebViewClient client)
+
+11, WebSettings getSettings ()
+
+12, String getUrl ()
+
+13, void goBack ()
+
+14, void goBackOrForward (int steps)
+
+15, void goForward ()
+
+16, //String: the MIME type of the data, e.g. 'text/html'
+
+17, void loadData (String data, String mimeType, String encoding)
+
+18, void loadUrl (String url)
+
+19, void savePassword (String host, String username, String password)
+
+20, void setWebChromeClient (WebChromeClient client)
+
+21, void setWebViewClient (WebViewClient client)
 
 
 ### 注意部分
