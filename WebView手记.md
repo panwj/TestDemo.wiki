@@ -27,3 +27,33 @@ myWebView.loadUrl("http://www.example.com");
 </manifest>
 
 ````
+
+###注意部分
+1,JavaScrip相关：如果加载的网页中包含JavaScrip，我们需要允许使用JavaScrip, 例如：
+
+````java
+WebView myWebView = (WebView) findViewById(R.id.webview);
+WebSettings webSettings = myWebView.getSettings();
+webSettings.setJavaScriptEnabled(true);
+````
+
+2,JavaScrip代码与Android代码相结合使用，例如：
+首先需要在android应用中添加接口：
+````java
+public class WebAppInterface {
+    Context mContext;
+
+    /** Instantiate the interface and set the context */
+    WebAppInterface(Context c) {
+        mContext = c;
+    }
+
+    /** Show a toast from the web page  */
+    @JavascriptInterface
+    public void showToast(String toast) {
+        Toast.makeText(mContext, toast, Toast.LENGTH_SHORT).show();
+    }
+}
+````
+注意：如果应用的 targetSdkVersion 大于等于17,必须要在接口方法添加注释 @JavascriptInterface
+If you've set your targetSdkVersion to 17 or higher, you must add the @JavascriptInterface annotation to any method that you want available to your JavaScript (the method must also be public). If you do not provide the annotation, the method is not accessible by your web page when running on Android 4.2 or higher.
