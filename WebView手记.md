@@ -324,7 +324,8 @@ public void onLoadResource(WebView view, String url) {
     super.onLoadResource(view, url);  
 }  
 ````
-### 13,支持flash
+### 13,支持flash(待测)
+````java
 String temp = "<html><body bgcolor=\"" + "black"  
                 + "\"> <br/><embed src=\"" + url + "\" width=\"" + "100%"  
                 + "\" height=\"" + "90%" + "\" scale=\"" + "noscale"  
@@ -333,3 +334,4 @@ String temp = "<html><body bgcolor=\"" + "black"
 String mimeType = "text/html";  
 String encoding = "utf-8";  
 web.loadDataWithBaseURL("null", temp, mimeType, encoding, ""); 
+````
