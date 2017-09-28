@@ -311,3 +311,16 @@ CookieManager.getInstance().removeSessionCookie();
 
 webview.clearCache(true);
 webview.clearHistory();
+
+### 7.在页面中先显示图片:
+````java
+@Override  
+public void onLoadResource(WebView view, String url) {  
+  mEventListener.onWebViewEvent(CustomWebView.this, OnWebViewEventListener.EVENT_ON_LOAD_RESOURCE, url);  
+    if (url.indexOf(".jpg") > 0) {  
+     hideProgress(); //请求图片时即显示页面  
+     mEventListener.onWebViewEvent(CustomWebView.this, OnWebViewEventListener.EVENT_ON_HIDE_PROGRESS, view.getUrl());  
+     }  
+    super.onLoadResource(view, url);  
+}  
+````
