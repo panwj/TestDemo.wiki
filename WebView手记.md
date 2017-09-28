@@ -312,7 +312,7 @@ CookieManager.getInstance().removeSessionCookie();
 webview.clearCache(true);
 webview.clearHistory();
 
-### 7.在页面中先显示图片:
+### 12,在页面中先显示图片:
 ````java
 @Override  
 public void onLoadResource(WebView view, String url) {  
@@ -324,3 +324,12 @@ public void onLoadResource(WebView view, String url) {
     super.onLoadResource(view, url);  
 }  
 ````
+### 13,支持flash
+String temp = "<html><body bgcolor=\"" + "black"  
+                + "\"> <br/><embed src=\"" + url + "\" width=\"" + "100%"  
+                + "\" height=\"" + "90%" + "\" scale=\"" + "noscale"  
+                + "\" type=\"" + "application/x-shockwave-flash"  
+                + "\"> </embed></body></html>";  
+String mimeType = "text/html";  
+String encoding = "utf-8";  
+web.loadDataWithBaseURL("null", temp, mimeType, encoding, ""); 
