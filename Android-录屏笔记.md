@@ -119,7 +119,7 @@ setVideoFrameRate(int rate)//设置录制视频的捕获帧速率。
 ````
 
 ````java
-setVideoSize(int width, int height)//设置要拍摄的宽度和视频的高度。
+setVideoSize(int width, int height)//设置要拍摄的宽度和视频的高度。该高度不能随意设置，一定要与分辨率对应，例720*1280，不能设置为715*1280， 且videosize的宽高设置要与创建虚拟屏幕的宽高一致createVirtualDisplay
 ````
 e需要权衡的因素较多，主要包括三方面：MediaRecorder支持的录制尺寸、视频文件的大小以及兼容不同Android机型。这里采用640 * 480（微信小视频的尺寸是320*240），文件大小在500-1000kb之间，并且市面上99%以上机型支持此录制尺寸。
 
