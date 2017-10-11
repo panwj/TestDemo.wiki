@@ -335,3 +335,29 @@ String mimeType = "text/html";
 String encoding = "utf-8";  
 web.loadDataWithBaseURL("null", temp, mimeType, encoding, ""); 
 ````
+
+
+````java
+源码分析：
+在AwContents.java中给出了什么时候才调用shouldOverrideUrlLoading （chromium46中）
+源码如下：
+final boolean isLoadUrl = (transitionType & PageTransition.FROM_API) != 0;
+...
+if ((!isLoadUrl || isRedirect) && !isBackForward && !isReload
+                    && !navigationParams.isPost) {
+if (!mContentsClient.hasWebViewClient()) {
+ignoreNavigation = AwContentsClient.sendBrowsingIntent(mContext, url,
+navigationParams.hasUserGesture
+                    || navigationParams.hasUserGestureCarryover,
+                    navigationParams.isRedirect);
+} else {
+ignoreNavigation = mContentsClient.shouldOverrideUrlLoading(url);
+}
+}
+ 
+从上面可以看出，浏览器如下行为：前进后退（isBackForward ），刷新（isReload），Post请求（navigationParams.isPost）都不会触发shouldOverrideUrlLoading．
+ 
+如果都不是以上行为，还要满足isRedirect或!isLoadUrl 才能触发shouldOverrideUrlLoading．
+isRedirect就是重定向的url,即重定向url也会触发shouldOverrideUrlLoading；这里重点介绍以下isLoadUrl．
+凡是webview.loadUrl出load页面的，isLoadUrl都是true(原因是webview.loadUrl最终会调到loadUrl(LoadUrlParams params)，进而params.setTransitionType(params.getTransitionType() | PageTransition.FROM_API))．
+````
