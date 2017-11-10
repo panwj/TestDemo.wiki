@@ -1,5 +1,7 @@
 链接：http://www.jianshu.com/p/30e596112015
 
+编码事例：http://blog.csdn.net/u013366022/article/details/26466623
+
 Android中可以使用MediaCodec来访问底层的媒体编解码器，可以对媒体进行编/解码。MediaCodec的官方文档真的超详细，基本上所有问题都可以在文档上找到答案。
 
 MediaCodec可以处理的数据有以下三种类型：压缩数据、原始音频数据、原始视频数据。这三种类型的数据均可以利用ByteBuffers进行处理，但是对于原始视频数据应提供一个Surface以提高编解码器的性能。Surface直接使用native视频数据缓存，而没有映射或复制它们到ByteBuffers，因此，这种方式会更加高效。
