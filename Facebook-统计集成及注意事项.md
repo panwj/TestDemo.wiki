@@ -1,5 +1,5 @@
 #集成方法
-##前端
+## 前端
 ### 1
 在您的项目中，打开 <your_app> | Gradle Scripts | build.gradle (Project) 并添加以下代码到buildscript { repositories {}} 部分，以便从 Maven 中央存储库下载 SDK：
 ````java
@@ -19,7 +19,7 @@ implementation 'com.facebook.android:facebook-android-sdk:[4,5)'
     ...
 </application>
 ````
-##facebook平台
+## facebook平台
 ### 1, 添加 Facebook 应用编号
 ### 2, 提供您的 Android 项目信息
 ### 3, 添加开发和发布密钥散列
@@ -43,3 +43,8 @@ Android 应用必须先使用发布密钥进行电子签名，然后才能上传
 keytool -exportcert -alias YOUR_RELEASE_KEY_ALIAS -keystore YOUR_RELEASE_KEY_PATH | openssl sha1 -binary | openssl base64
 ````
 ### 4, 应用添加测试打点，facebook平台检查应用事件
+
+### 注意事项
+1, 一个应用最多可以创建 1,000 个不同的事件名称。 如果超出此限制，记录时将显示 100 Invalid parameter错误。
+
+2, 事件名称和参数名称必须使用 2 到 40 个字符，且必须包含字母数字字符、_、- 或空格。每个参数值的长度不能超出 100 个字符。
