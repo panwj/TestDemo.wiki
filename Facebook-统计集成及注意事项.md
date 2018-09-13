@@ -1,4 +1,4 @@
-#集成方法
+# 集成方法
 ## 前端
 ### 1
 在您的项目中，打开 <your_app> | Gradle Scripts | build.gradle (Project) 并添加以下代码到buildscript { repositories {}} 部分，以便从 Maven 中央存储库下载 SDK：
@@ -19,7 +19,8 @@ implementation 'com.facebook.android:facebook-android-sdk:[4,5)'
     ...
 </application>
 ````
-## facebook平台
+
+## facebook平台配置
 ### 1, 添加 Facebook 应用编号
 ### 2, 提供您的 Android 项目信息
 ### 3, 添加开发和发布密钥散列
