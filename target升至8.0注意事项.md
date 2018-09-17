@@ -19,11 +19,11 @@
 
     提醒窗口
     使用SYSTEM_ALERT_WINDOW 权限的应用无法再使用以下窗口类型来在其他应用和系统窗口上方显示提醒窗口：
-   ·TYPE_PHONE
-   ·TYPE_PRIORITY_PHONE
-   ·TYPE_SYSTEM_ALERT
-   ·TYPE_SYSTEM_OVERLAY
-   ·TYPE_SYSTEM_ERROR
+   ·TYPE_PHONE \ 
+   ·TYPE_PRIORITY_PHONE \ 
+   ·TYPE_SYSTEM_ALERT \ 
+   ·TYPE_SYSTEM_OVERLAY \ 
+   ·TYPE_SYSTEM_ERROR \ 
 
 
     相反，应用必须使用名为 TYPE_APPLICATION_OVERLAY 的新窗口类型。
@@ -47,4 +47,20 @@ if (Build.VERSION.SDK_INT>=26) {//8.0新特性
 <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
 <!-- 在 屏幕最顶部显示addview-->
 <uses-permission android:name="android.permission.SYSTEM_OVERLAY_WINDOW" />
+
+````java
+//权限判断
+if (Build.VERSION.SDK_INT >= 23) {
+    if(!Settings.canDrawOverlays(getApplicationContext())) {
+        //启动Activity让用户授权
+        Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:" + getPackageName()));
+        startActivityForResult(intent,10);
+        return;
+    } else {
+        //执行6.0以上绘制代码
+    }
+} else {
+    //执行6.0以下绘制代码
+}
+````
 
