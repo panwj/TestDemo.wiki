@@ -64,3 +64,58 @@ if (Build.VERSION.SDK_INT >= 23) {
 }
 ````
 
+## 文件分享适配
+### 解决方法
+````java
+分享实现
+private void shareAudioFile() {
+        String audioPath = mSong.mUrl;
+        File file = new File(audioPath);
+        Intent intent = new Intent();
+        intent.setAction(Intent.ACTION_SEND);
+        //判断是否是AndroidN以及更高的版本
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Uri contentUri = FileProvider.getUriForFile(getApplicationContext(), BuildConfig.APPLICATION_ID + ".fileProvider", file);
+            //intent.setDataAndType(contentUri, "application/vnd.android.package-archive");
+            intent.putExtra(Intent.EXTRA_STREAM, contentUri);
+        } else {
+            //intent.setDataAndType(Uri.fromFile(file), "application/vnd.android.package-archive");
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            intent.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(file));
+        }
+        intent.setType("audio/*");
+        startActivity(Intent.createChooser(intent, getResources().getString(R.string.share_audio_file)));
+        if (mStartFrom != CurrentPage.RECORDER_PAGE) {
+            AppUtil.logEvent(this, "detail_share");
+        } else {
+            AppUtil.logEvent(getApplicationContext(), "lr_detail_share");
+        }
+    }
+
+
+在xml文件夹下创建file_paths.xml
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path path="." name="external_storage_root" />
+    <root-path path="." name="acr_root" />
+</paths>
+
+
+在manifest.xml中添加
+
+<!--authorities：app的包名.fileProvider
+grantUriPermissions：必须是true，表示授予 URI 临时访问权限
+exported：必须是false
+resource：中的@xml/file_paths是我们接下来要添加的文件-->
+<provider
+    android:name="android.support.v4.content.FileProvider"
+    android:authorities="call.recorder.automatic.acr.fileProvider"
+    android:grantUriPermissions="true"
+    android:exported="false">
+    <meta-data
+        android:name="android.support.FILE_PROVIDER_PATHS"
+        android:resource="@xml/file_paths" />
+</provider>
+````
+
