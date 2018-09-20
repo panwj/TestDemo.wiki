@@ -1,5 +1,5 @@
 ## target升至26适配
-### Android 8.0 悬浮窗变动
+### 1, Android 8.0 悬浮窗变动
 
 ### 问题描述
  
@@ -64,7 +64,7 @@ if (Build.VERSION.SDK_INT >= 23) {
 }
 ````
 
-## 文件分享适配
+## 2, 文件分享适配
 ### 解决方法
 ````java
 分享实现
@@ -119,7 +119,7 @@ resource：中的@xml/file_paths是我们接下来要添加的文件-->
 </provider>
 ````
 
-## 适配通知
+## 3, 适配通知
 
 ### 解决方法
 ````java
@@ -156,4 +156,71 @@ public static void createNotificationChannel(Context context) {
         notificationManager.createNotificationChannel(mChannel);
     }
 }
+````
+
+## 4, 设置静音模式
+
+### 问题
+android api >= 24 时设置静音模式（setRingerMode(int ringerMode)）需要添加权限
+<uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
+
+### 解决
+从N版本之后，App必须取得勿打扰权限才能使用setRingerMode去更改铃声状态，通过isNotificationPolicyAccessGranted() 可以判断当前是否已经获得这个权限
+
+那么我们怎么获取勿打扰权限呢，API里也有说明：
+````java
+Request policy access by sending the user to the activity that matches the system intent action ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS.
+````
+
+发送intent进行请求，这个权限的申请和M版本是有区别的，下面给出完整的方案： 
+1.在Androidmenifest.xml中声明权限
+
+````java
+<uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
+````
+
+2.在改变铃声状态前加入权限判断和申请逻辑
+
+````java
+NotificationManager notificationManager = (NotificationManager)getApplicationContext.getSystemService(Context.NOTIFICATION_SERVICE);
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N
+                && !notificationManager.isNotificationPolicyAccessGranted()) {
+                Intent intent = new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS);
+                getApplicationContext().startActivity(intent);
+                return;
+            }
+````
+
+对应的源码解释
+
+````java
+frameworks/base/media/java/android/media/AudioManager.java
+    /**
+     * Sets the ringer mode.
+     * <p>
+     * Silent mode will mute the volume and will not vibrate. Vibrate mode will
+     * mute the volume and vibrate. Normal mode will be audible and may vibrate
+     * according to user settings.
+     * <p>This method has no effect if the device implements a fixed volume policy
+     * as indicated by {@link #isVolumeFixed()}.
+     * * <p>From N onward, ringer mode adjustments that would toggle Do Not Disturb are not allowed
+     * unless the app has been granted Do Not Disturb Access.
+     * See {@link NotificationManager#isNotificationPolicyAccessGranted()}.
+     * @param ringerMode The ringer mode, one of {@link #RINGER_MODE_NORMAL},
+     *            {@link #RINGER_MODE_SILENT}, or {@link #RINGER_MODE_VIBRATE}.
+     * @see #getRingerMode()
+     * @see #isVolumeFixed()
+     */
+    public void setRingerMode(int ringerMode) {
+        if (!isValidRingerMode(ringerMode)) {
+            return;
+        }
+        IAudioService service = getService();
+        try {
+            service.setRingerModeExternal(ringerMode, getContext().getOpPackageName());
+        } catch (RemoteException e) {
+            throw e.rethrowFromSystemServer();
+        }
+    }
+
 ````
