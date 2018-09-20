@@ -225,3 +225,46 @@ frameworks/base/media/java/android/media/AudioManager.java
     }
 
 ````
+
+## ConnectivityManager api 26方法变动
+
+### 方法被废弃问题
+
+requestRouteToHost(int networkType, int hostAddress)
+
+Ensure that a network route exists to deliver traffic to the specified host via the specified network interface.
+
+参数
+
+networkType 指定要路由到指定主机的网络的网络类型
+
+hostAddress 路由所需的主机的IP地址
+
+返回
+
+true on success，false on failure
+
+
+被废弃的方法：
+````java
+requestRouteToHost:
+
+ java.lang.reflect.Method method = connMgr.getClass().getMethod("requestRouteToHost", int.class, int.class);
+ bool result = (boolean) method.invoke(connMgr, ConnectivityManager.TYPE_MOBILE_HIPRI, hostInt);
+````
+
+````java
+stopUsingNetworkFeature:
+
+ java.lang.reflect.Method method = mConnMgr.getClass().getMethod("stopUsingNetworkFeature",
+                            int.class, String.class);
+ method.invoke(mConnMgr, ConnectivityManager.TYPE_MOBILE, Phone.FEATURE_ENABLE_MMS);
+````
+
+````java
+startUsingNetworkFeature:
+
+java.lang.reflect.Method method = mConnMgr.getClass().getMethod("startUsingNetworkFeature",
+                    int.class, String.class);
+(int) method.invoke(mConnMgr, ConnectivityManager.TYPE_MOBILE, Phone.FEATURE_ENABLE_MMS);
+````
