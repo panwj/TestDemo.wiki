@@ -172,7 +172,8 @@ android api >= 24 时设置静音模式（setRingerMode(int ringerMode)）需要
 Request policy access by sending the user to the activity that matches the system intent action ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS.
 ````
 
-发送intent进行请求，这个权限的申请和M版本是有区别的，下面给出完整的方案： 
+发送intent进行请求，这个权限的申请和M版本是有区别的，下面给出完整的方案:
+
 1.在Androidmenifest.xml中声明权限
 
 ````java
