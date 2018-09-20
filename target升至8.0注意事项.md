@@ -161,7 +161,7 @@ public static void createNotificationChannel(Context context) {
 ## 4, 设置静音模式
 
 ### 问题
-android api >= 24 时设置静音模式（setRingerMode(int ringerMode)）需要添加权限
+android targetSDK >= 24 时设置静音模式（setRingerMode(int ringerMode)）需要添加权限
 <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
 
 ### 解决
