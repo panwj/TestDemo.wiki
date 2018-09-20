@@ -226,7 +226,7 @@ frameworks/base/media/java/android/media/AudioManager.java
 
 ````
 
-## ConnectivityManager api 26方法变动
+## 5, ConnectivityManager api 26方法变动
 
 ### 方法被废弃问题
 
@@ -245,7 +245,7 @@ hostAddress 路由所需的主机的IP地址
 true on success，false on failure
 
 
-被废弃的方法：
+方法被废弃，用反射实现：
 ````java
 requestRouteToHost:
 
