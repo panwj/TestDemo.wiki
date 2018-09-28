@@ -268,3 +268,34 @@ java.lang.reflect.Method method = mConnMgr.getClass().getMethod("startUsingNetwo
                     int.class, String.class);
 (int) method.invoke(mConnMgr, ConnectivityManager.TYPE_MOBILE, Phone.FEATURE_ENABLE_MMS);
 ````
+
+
+## service变更
+
+### 问题描述
+在android 8.0 service crash
+
+参考链接：https://danke77.github.io/2018/06/09/target-android-o/
+
+因为在android 8.0 google 因性能问题对service做了限制， 后台应用不能通过startService(inetent)方法启动service。
+后台服务（如网络下载、数据同步等）会消耗手机的内存和电量，影响性能。如果大量应用都开启了后台服务，会严重影响用户体验。
+
+什么是前台应用？
+
+满足以下任意条件的应用被视为处于前台：
+1. 具有可见的 Activity
+2. 具有前台服务
+3. 另一个前台应用关联到该应用，如输入法、壁纸服务、语音服务等
+
+如果以上条件均不满足，应用将被视为处于后台。
+
+什么是后台服务限制？
+
+应用在后台期间保留其后台服务的能力将受到限制。如果应用处于后台时调用了 startService() 将会抛出 IllegalStateException，除非：
+
+1. 应用已经处于前台，则可以调用 startService()，不会抛出 IllegalStateException，但一旦进入后台，后台应用将被置于一个临时白名单中，位于白名单中时，应用可以无限制地启动服务，其后台服务也可以运行。但这个时间窗一过，应用进入空闲状态，后台服务就会被销毁（Nexus 5X 8.0 系统上测试不到1分钟）
+2. 启动前台服务
+3. 绑定服务，即使应用处于后台也不受影响
+
+如果 targetSdkVersion < 26，是否可以绕过这些限制？
+不可以，即使 targetSdkVersion < 26，用户也可以在 Android O 的设备上选择开启这些限制。
