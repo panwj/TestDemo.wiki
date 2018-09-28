@@ -280,7 +280,7 @@ java.lang.reflect.Method method = mConnMgr.getClass().getMethod("startUsingNetwo
 因为在android 8.0 google 因性能问题对service做了限制， 后台应用不能通过startService(inetent)方法启动service。
 后台服务（如网络下载、数据同步等）会消耗手机的内存和电量，影响性能。如果大量应用都开启了后台服务，会严重影响用户体验。
 
-什么是前台应用？
+### 什么是前台应用？
 
 满足以下任意条件的应用被视为处于前台：
 1. 具有可见的 Activity
@@ -289,7 +289,7 @@ java.lang.reflect.Method method = mConnMgr.getClass().getMethod("startUsingNetwo
 
 如果以上条件均不满足，应用将被视为处于后台。
 
-什么是后台服务限制？
+### 什么是后台服务限制？
 
 应用在后台期间保留其后台服务的能力将受到限制。如果应用处于后台时调用了 startService() 将会抛出 IllegalStateException，除非：
 
@@ -297,5 +297,70 @@ java.lang.reflect.Method method = mConnMgr.getClass().getMethod("startUsingNetwo
 2. 启动前台服务
 3. 绑定服务，即使应用处于后台也不受影响
 
-如果 targetSdkVersion < 26，是否可以绕过这些限制？
+### 如果 targetSdkVersion < 26，是否可以绕过这些限制？
+
 不可以，即使 targetSdkVersion < 26，用户也可以在 Android O 的设备上选择开启这些限制。
+
+### 解决方案
+
+1. Job Scheduler
+2. Foreground Service
+3. Firebase Cloud Messaging and Temporary Service Whitelist
+
+### 针对service的解决方案
+
+   首先，我们需要明白，抛出上述异常本身与service是否为前台service无关，而是我们在app处于后台应用时调用了startService()才导致抛出异常。如果当前我们的app是属于前台应用，那么我们调用startService()是不会有任何问题的。
+
+   如果我们必须要在后台启动service时，那么就需要做版本适配，如下：
+
+````java
+Intent intent = new Intent();
+if (Build.VERSION.SDK_INT >= 26) {
+            context.startForegroundService(intent);
+} else {
+            context.startService(intent);
+}
+
+且，要在对应启动的service onStartCommand()方法中调用:
+
+if (Build.VERSION.SDK_INT >= 26) {
+            startForeground();
+        }
+````
+
+   通过如上方法，我们就可以在android 8.0的设备上当app处于后台时仍可以成功启动一个service， 当然，这时启动的service在8.0+设备会有一个通知常驻，成功开启service后，即使我们不再应用内，我们的app也属于前台应用。
+
+### 如果我们的app存在多个常驻service如何解决？
+
+    如果app中存在多个service，我们在startForeground()方法中可以共用一个notification对象，当已经存在notification时，我们只需要通过notify()更新就好，如果notification为自定义通知，会有很多操作，例如sc的通知上就有很多操作，这个不会有任何影响。
+
+````java
+ //自定义通知
+ public void createScreenRecordNotification() {
+        //如果notification对象不存在，则创建
+        if (mRecordingNotification == null || mRecordingViews == null) {
+            NotificationCompat.Builder builder = new NotificationCompat.Builder(mContext)
+                    .setSmallIcon(R.mipmap.ic_logo)
+                    .setContentTitle("")
+                    .setContentText("")
+                    .setContent(createRecordingRemoteViews())
+                    .setAutoCancel(false)
+                    .setOngoing(true)
+                    .setPriority(Notification.PRIORITY_HIGH);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                NotificationChannel channel = new NotificationChannel(SC_CHANNEL, "SR",
+                        NotificationManager.IMPORTANCE_HIGH);
+                getNotificationManager().createNotificationChannel(channel);
+                builder.setChannelId(SC_CHANNEL);
+            }
+            mRecordingNotification = builder.build();
+        } else {
+            //如果对象已经存在，则更新ui
+            refreshRecordingRemoteViews();
+        }
+        registerEventBus();
+        getNotificationManager().notify(NOTIFICATION_RECORDING_ID, mRecordingNotification);
+    }
+````
+
+以上结论均为亲测后总结，如有疑问欢迎讨论！！！
