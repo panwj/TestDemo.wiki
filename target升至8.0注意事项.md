@@ -270,7 +270,7 @@ java.lang.reflect.Method method = mConnMgr.getClass().getMethod("startUsingNetwo
 ````
 
 
-## service变更
+## 6, service变更
 
 ### 问题描述
 在android 8.0 service crash
@@ -364,3 +364,11 @@ if (Build.VERSION.SDK_INT >= 26) {
 ````
 
 以上结论均为亲测后总结，如有疑问欢迎讨论！！！
+
+
+## 7, 权限问题
+
+### 申请一个权限，则改组群的权限将不再全部授予
+
+Android O 之前，申请一个子权限(如写外部存储权限)，会自动获取权限组中其他子权限（读外部存储权限）。组内其他子权限可以直接使用，无需申请。
+Android O 修复了这个错误。在 Android O 上，申请一个子权限，组内其他子权限不会自动获取，需要再次申请才能使用。但不会弹出系统的权限申请框，将被自动批准。
