@@ -1,30 +1,39 @@
-    从 android 4.2 即 sdk 17开始提供了全面的本地布局支持，允许镜像布局，可以同时支持 rtl ， ltr.
+## RTL布局适配    
 
-    在androidmanifest.xml 文件的application 节点可以通过android:supportsRtl=“true／false” 属性配置布局的方向，在layout.xml文件的根节点也有对应的属性可以控制布局方向。
+   从 android 4.2 即 sdk 17开始提供了全面的本地布局支持，允许镜像布局，可以同时支持 rtl ， ltr.
+   在androidmanifest.xml 文件的application 节点可以通过android:supportsRtl=“true／false” 属性配置布局的方向，在layout.xml文件的根节点也有对应的属性可以控制布局方向。
 
-** rtl 布局适配用到的重要属性：
+### rtl 布局适配用到的重要属性
+
 ````java
 1.  android:layoutDirection 
-
 attribute for setting the direction of a component's layout
 设置组件的布局排列方向
 
-
 2.  android:textDirection
-
 attribute for setting the direction of a component's text
 设置组件的文字排列方向
 
-
 3.  android:textAlignment
-
 attribute for setting the alignment of a component's text
 设置文字的对齐方式
 
-
 4.  getLayoutDirectionFromLocale()
-
 method for getting the Locale-specified direction
 获取指定地区的惯用布局方式
 
 ````
+### AS 一键适配
+    
+    AS 支持一键适配 RTL，主要是在原来 Layout 中设置 Left 和 Right 属性的补充添加 Start 和 End 属性。Start 属性在 LTR 中对应 Left，在 RTL 中对应 Right，在API 17开始支持，为了兼容低版本，需要同时有 Left 和 Start
+
+````java
+Refactor > Add RTL Support Where Possible...
+
+````
+
+### 利用第三方插件
+
+    https://github.com/znyang/gradle-android-rtl
+
+### 注意点
