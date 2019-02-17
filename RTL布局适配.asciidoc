@@ -2,4 +2,29 @@
 
     在androidmanifest.xml 文件的application 节点可以通过android:supportsRtl=“true／false” 属性配置布局的方向，在layout.xml文件的根节点也有对应的属性可以控制布局方向。
 
-*** rtl 布局适配用到的重要属性：
+** rtl 布局适配用到的重要属性：
+````java
+1.  android:layoutDirection 
+
+attribute for setting the direction of a component's layout
+设置组件的布局排列方向
+
+
+2.  android:textDirection
+
+attribute for setting the direction of a component's text
+设置组件的文字排列方向
+
+
+3.  android:textAlignment
+
+attribute for setting the alignment of a component's text
+设置文字的对齐方式
+
+
+4.  getLayoutDirectionFromLocale()
+
+method for getting the Locale-specified direction
+获取指定地区的惯用布局方式
+
+````
