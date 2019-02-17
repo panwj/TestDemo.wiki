@@ -1,3 +1,5 @@
-        从 android 4.2 即 sdk 17开始提供了全面的本地布局支持，允许镜像布局，可以同时支持 rtl ， ltr.
+    从 android 4.2 即 sdk 17开始提供了全面的本地布局支持，允许镜像布局，可以同时支持 rtl ， ltr.
 
-        在androidmanifest.xml 文件的application 节点可以通过android:supportsRtl=“true／false” 属性配置布局的方向，在layout.xml文件的根节点也有对应的属性可以控制布局方向。
+    在androidmanifest.xml 文件的application 节点可以通过android:supportsRtl=“true／false” 属性配置布局的方向，在layout.xml文件的根节点也有对应的属性可以控制布局方向。
+
+*** rtl 布局适配用到的重要属性：
