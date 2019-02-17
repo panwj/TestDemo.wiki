@@ -25,12 +25,37 @@ method for getting the Locale-specified direction
     
     AS 支持一键适配 RTL，主要是在原来 Layout 中设置 Left 和 Right 属性的补充添加 Start 和 End 属性。Start 属性在 LTR 中对应 Left，在 RTL 中对应 Right，在API 17开始支持，为了兼容低版本，需要同时有 Left 和 Start
 
-``java
+ 
 Refactor > Add RTL Support Where Possible...
-``
+
 
 ### 利用第三方插件
 
     https://github.com/znyang/gradle-android-rtl
 
 ### 注意点
+
+1. EditText
+
+EditText基本都需要设置一下两个属性：
+android:textAlignment="viewStart"
+android:gravity="start"
+ 
+2. TextView
+添加一个 RTL 属性：
+android:textDirection = “locale“
+
+3. 判断是否是 RTL 布局
+TextUtilsCompat.getLayoutDirectionFromLocale(Locale.getDefault()) == LayoutDirection.RTL
+
+4. 对集合进行倒序处理
+Collections.reverse(List<?> list);
+
+5. 代码动态设置控件 setMargins
+FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+params.setMargins(10, 0, 10, 0);
+params.setMarginEnd(10);
+
+6. ViewPager
+Android 官方控件大多支持 RTL，ViewPager 除外，GitHub 上面有人对 ViewPager 进行修改支持 RTL 链接：https://github.com/diego-gomez-olvera/RtlViewPager
