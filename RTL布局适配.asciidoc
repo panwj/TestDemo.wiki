@@ -1,0 +1,117 @@
+....java
+
+                                                    RTL布局适配
+
+
+        从 android 4.2 即 sdk 17开始提供了全面的本地布局支持，允许镜像布局，可以同时支持 rtl ， ltr.
+
+        在androidmanifest.xml 文件的application 节点可以通过android:supportsRtl=“true／false” 属性配置布局的方向，在layout.xml文件的根节点也有对应的属性可以控制布局方向。
+
+rtl 布局适配用到的重要属性：
+ 
+1.  android:layoutDirection 
+
+attribute for setting the direction of a component's layout
+设置组件的布局排列方向
+
+
+2.  android:textDirection
+
+attribute for setting the direction of a component's text
+设置组件的文字排列方向
+
+
+3.  android:textAlignment
+
+attribute for setting the alignment of a component's text
+设置文字的对齐方式
+
+
+4.  getLayoutDirectionFromLocale()
+
+method for getting the Locale-specified direction
+获取指定地区的惯用布局方式
+
+
+
+
+AS 一键适配：
+
+         AS 支持一键适配 RTL，主要是在原来 Layout 中设置 Left 和 Right 属性的补充添加 Start 和 End 属性。Start 属性在 LTR 中对应 Left，在 RTL 中对应 Right，在API 17开始支持，为了兼容低版本，需要同时有 Left 和 Start
+
+Refactor > Add RTL Support Where Possible...
+
+
+利用第三方插件
+
+https://github.com/znyang/gradle-android-rtl
+
+
+
+
+注意点：
+
+1. EditText
+
+EditText基本都需要设置一下两个属性：
+android:textAlignment="viewStart"
+android:gravity="start"
+ 
+2. TextView
+添加一个 RTL 属性：
+android:textDirection = “locale“
+
+3. 判断是否是 RTL 布局
+TextUtilsCompat.getLayoutDirectionFromLocale(Locale.getDefault()) == LayoutDirection.RTL
+
+4. 对集合进行倒序处理
+Collections.reverse(List<?> list);
+
+5. 代码动态设置控件 setMargins
+FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+params.setMargins(10, 0, 10, 0);
+params.setMarginEnd(10);
+
+6. ViewPager
+Android 官方控件大多支持 RTL，ViewPager 除外，GitHub 上面有人对 ViewPager 进行修改支持 RTL 链接：https://github.com/diego-gomez-olvera/RtlViewPager
+
+适配总结
+
+1. 横向布局 LinearLayout ，可以使用 FrameLayout，控件需要靠左或靠右可以使用 layout_gravity 设置对应属性
+
+2. 切换阿拉伯语时，网格布局 item 之间的距离会出现增大问题，处理方法是：网格分割线 ItemDecoration 需要加入语言来判断，调换原来设置左右的边距即可
+
+3. 禁止掉之前的侧滑返回，以免出现冲突
+
+4. 一些方向图标，重新做一个相对方向的放到 mipmap-ldrtl-xxxhdpi 包下
+
+5. 动画翻转, 放在 anim-ldrtl 将对应的动画进行反向处理
+
+6. 布局里如果设置了 paddingLeft、drawableLeft 等等这些属性更改为一个支持 RTL 的属性 paddingStart、drawableStart；但是有些地方可以不加的，例如：购物车上的数量徽章，加了之后感觉怪怪的，所以还是不加了
+
+7. 利用在 AS 右边的预览布局工具中的语言切换工具，切换成阿拉伯语，能实时看到布局的效果图
+
+8. EditText 添加 android:layoutDirection="locale" ，如果外面有 TextInputLayout 的需给它设置 android:textDirection="locale" ，如果输入类型时密码时还需添加一个属性 android:textAlignment=“viewStart"
+
+9. TextView 需要加上 android:textAlignment="viewStart 或 viewEnd" 以及 android:textDirection=“locale"
+
+10. RecyclerView 网络布局的可以考虑使用 StaggeredGridLayoutManager ，如果数量太多的网格布局，不太建议使用，可能会出现滑动混乱
+
+11. 阿拉伯语目录下的 String.xml 文件, 出现占位符 d% 需要注意改为 %d, 但又并不是所有
+都改成这样, 目前我发现当代码中使用了 Toast 和 SpannableString 属性的就需要更改为 %d
+12. layout-ar 针对阿拉伯语的layout 文件夹
+
+建议：
+建议分模块进行；
+复杂的布局建议单独放在layout-ldrtl／layout-ldltr 包下
+
+https://android-developers.googleblog.com/2013/03/native-rtl-support-in-android-42.html
+
+https://developer.android.com/guide/topics/resources/providing-resources
+
+一些资源可以放在特定的文件夹下例如 drawable-pt-rPT-hdpi
+
+You can even create custom versions of layout, drawables, and other resources for display when a right-to-left script is in use. Simply use the resource qualifier "ldrtl" to tag your resources, meaning “layout direction right-to-left”. 
+ 
+....
