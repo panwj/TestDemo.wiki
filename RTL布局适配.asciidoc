@@ -5,9 +5,7 @@
 
 ### rtl 布局适配用到的重要属性
 
-````java
-1.  android:layoutDirection 
-attribute for setting the direction of a component's layout
+1.  android:layoutDirection                                                                                           attribute for setting the direction of a component's layout
 设置组件的布局排列方向
 
 2.  android:textDirection
@@ -21,7 +19,7 @@ attribute for setting the alignment of a component's text
 4.  getLayoutDirectionFromLocale()
 method for getting the Locale-specified direction
 获取指定地区的惯用布局方式
-````
+ 
 
 ### AS 一键适配
     
