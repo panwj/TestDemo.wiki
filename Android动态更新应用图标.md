@@ -249,11 +249,13 @@ public class FakeUtil {
 
 5. 覆盖安装测试时，编译版本的方式要用命令，否则会覆盖安装失败，提示原因是签名不一致。例如，通过studio run编译安装一个版本后，在用命令编译一个高版本的app，然后通过adb install -r覆盖安装将会提示签名不一致，安装失败。
 
-6. 桌面出现多个图标问题
-方案一：
-任何App都会更新，进行覆盖安装。覆盖安装的Manifest的配置不当导致出现难以挽回的问题。
+6. 桌面出现多个图标或图标消失问题
+任何app都会更新，进行覆盖安装，但是Manifest的配置不当导致出现难以挽回的问题
 
-      1、从上面的xml里配置可见，一个Activity和两个Activity-alisa的配置情况：
+````java
+方案一：
+
+     1、从上面的xml里配置可见，一个Activity和两个Activity-alisa的配置情况：
 
             Activity的android:enabled="false"
             第一个Activity-alias的android:enabled="true"
@@ -262,4 +264,21 @@ public class FakeUtil {
             所以App打开，桌面上默认的就是使用第一个Activity-alias的名字和图标。
 
       2、如果新版本的配置还是按照这个配置（即使添加了新的alias，只要默认的Activity-alias不发生变化）客户端额升级覆盖安装，是不会出现错误的。
+````
+
+````java
+方案二：
+
+ 1、如果新版本把Activity的enable设置为true（方案二），则桌面上除了原来的Activity-alias图标之外，还拥有了该Activity的图标，即有了两个图标；
+
+      Activity的android:enabled="true"
+      第一个Activity-alias的android:enabled="false"
+      第二个Activity-alias的android:enabled="false"
+
+      3、如果试图使用使用上面的代码里的disableComponent方法或者android:enabled="false"隐藏显示的Activity-alias图标，则导致两个图标都消失；
+````
+
+    方案二将会出现两个图标，如果在用方案一覆盖安装，将会导致图标消失
+
+7. 更换图标后，再次打开应用切换页面（activity实现的页面跳转），会出现进入页面后该页面自动关闭的情况，这个与调用更换图标的时机相关。
  
