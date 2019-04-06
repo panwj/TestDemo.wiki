@@ -47,8 +47,9 @@ Activity 一：
         <category android:name="android.intent.category.LAUNCHER"/>
     </intent-filter>
 </activity-alias>
+````
 
-
+````java
 package com.applock.security.app.module.fake.util;
 
 import android.content.ComponentName;
