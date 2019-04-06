@@ -1,1 +1,8 @@
-Android动态更新应用图标
+## Android动态更新应用图标
+
+### 使用场景:
+  节日更换桌面图标（push, 定时）
+
+### 涉及技术：
+  Activity-alias
+  PackageManager类启用／禁止
