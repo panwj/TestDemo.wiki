@@ -24,11 +24,16 @@ Activity 一：
  
 标签一：
 <activity-alias
+    <!-- 当前入口的别名 -->
     android:name="com.applock.security.app.CalculatorAliasActivity"
+    <!-- 桌面是否显示应用图标 -->
     android:enabled="false"
+    <!-- 桌面显示的图标 -->
     android:icon="@drawable/ic_fake_calculateor"
+    <!-- 桌面显示的应用名称 -->
     android:label="@string/fake_icon_calculator"
-    android:targetActivity="com.applock.security.app.module.adsplash.AdSplashActivity" >
+    <!-- 给哪个activity设置别名 -->
+    android:targetActivity="com.applock.security.app.MainActivity" >
     <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
@@ -41,7 +46,7 @@ Activity 一：
     android:enabled="false"
     android:icon="@drawable/ic_fake_weather"
     android:label="@string/fake_icon_weather"
-    android:targetActivity="com.applock.security.app.module.adsplash.AdSplashActivity" >
+    android:targetActivity="com.applock.security.app.MainActivity" >
     <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
@@ -171,6 +176,7 @@ public class FakeUtil {
                 //已经启用
                 return;
             }
+            //PackageManager.COMPONENT_ENABLED_STATE_ENABLED可用状态
             mPackageManager.setComponentEnabledSetting(componentName,
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     /*PackageManager.DONT_KILL_APP*/0);
@@ -191,6 +197,7 @@ public class FakeUtil {
                 //已经禁用
                 return;
             }
+            //PackageManager.COMPONENT_ENABLED_STATE_DISABLED不可用状态
             mPackageManager.setComponentEnabledSetting(componentName,
                     PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                     PackageManager.DONT_KILL_APP);
@@ -228,3 +235,31 @@ public class FakeUtil {
     }
 }
 ````
+
+### 遇到的坑
+1. 更换图标后app会关闭
+解决方式：在退出应用的时候在执行更换图标的方法，包括back键，home键。
+
+2. 生成图标慢
+在更改状态时我们传入的flag可以是PackageManager.DONT_KILL_APP或者是0，0表示会杀死包含该组件的app, 图标也会立即更改，但是该方法之后的方法都不会调用了，因为组件被kill。
+
+3. 更换图标后android studio就不能更新app了
+
+4. 更换图标后在部分手机上会有图标位置更改的现象
+
+5. 覆盖安装测试时，编译版本的方式要用命令，否则会覆盖安装失败，提示原因是签名不一致。例如，通过studio run编译安装一个版本后，在用命令编译一个高版本的app，然后通过adb install -r覆盖安装将会提示签名不一致，安装失败。
+
+6. 桌面出现多个图标问题
+方案一：
+任何App都会更新，进行覆盖安装。覆盖安装的Manifest的配置不当导致出现难以挽回的问题。
+
+      1、从上面的xml里配置可见，一个Activity和两个Activity-alisa的配置情况：
+
+            Activity的android:enabled="false"
+            第一个Activity-alias的android:enabled="true"
+            第二个Activity-alias的android:enabled="false"
+
+            所以App打开，桌面上默认的就是使用第一个Activity-alias的名字和图标。
+
+      2、如果新版本的配置还是按照这个配置（即使添加了新的alias，只要默认的Activity-alias不发生变化）客户端额升级覆盖安装，是不会出现错误的。
+ 
