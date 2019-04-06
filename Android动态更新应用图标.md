@@ -4,8 +4,7 @@
   节日更换桌面图标（push, 定时）
 
 ### 涉及技术：
-  Activity-alias
-  PackageManager类启用／禁止
+  Activity-alias      PackageManager类启用／禁止
 
 ### 举例：
 ````java
@@ -21,6 +20,19 @@ Activity 一：
         <category android:name="android.intent.category.LAUNCHER"/>
     </intent-filter>
 </activity>
+
+default标签：
+<activity-alias
+    android:name="com.applock.security.app.DefaultAliasActivity"
+    android:enabled="true"
+    android:icon="@mipmap/ic_launcher"
+    android:label="@string/app_name"
+    android:targetActivity="com.applock.security.app.module.adsplash.AdSplashActivity" >
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+    </intent-filter>
+</activity-alias>
  
 标签一：
 <activity-alias
