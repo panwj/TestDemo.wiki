@@ -1,0 +1,33 @@
+### umeng: https://developer.umeng.com/docs/66632/detail/101848
+
+### 集成方法
+````java
+在工程build.gradle配置脚本中buildscript和allprojects段中添加【友盟+】sdk 新maven仓库地址。 
+maven { url 'https://dl.bintray.com/umsdk/release' }
+
+buildsctipt {
+     repositories {
+          jcenter()
+          maven { url 'https://dl.bintray.com/umsdk/release' }
+     }
+}
+
+allprojects {
+     repositories {
+          jcenter()
+          maven { url 'https://dl.bintray.com/umsdk/release' }
+     }
+}
+
+在工程App 对应build.gradle配置脚本dependencies段中添加基础组件库和统计SDK库依赖：
+dependencies {
+     compile  'com.umeng.umsdk:analytics:8.0.0'
+     compile  'com.umeng.umsdk:common:2.0.0'
+}
+
+添加权限：
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+<uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+````
