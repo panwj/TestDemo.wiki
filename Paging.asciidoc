@@ -46,6 +46,7 @@ Paging解决了这些问题。此库简化了请求数据的过程。
 ### 使用注意事项
 
 1. 在app Module的build.gradle中添加如下依赖：
+
 ````
 dependencies {
     def paging_version = "1.0.0"
@@ -72,20 +73,22 @@ dependencies {
 }
 ````java
 
+
 2. 在ui中实现占位： 在app获取到数据之前，如果想让ui显示列表，可以先像用户展示占位列表，默认情况下，placeHolder是开启的
 
 占位有一下优点：
+
 a.  支持滚动条：PagingList提供了List item的数量给PagedListAdapter.这些信息允许Adapter绘制一个滚动条传达list的尺寸。当新的页数加载后，滚动条不会滚动，因为有的list没有改变尺寸。
 
 b.  没有加载Loading提示的必要：因为list尺寸已经知道了，没有必要告诉用户有更多的items正在被加载。placeholders已经传达了这些信息。
 
 在使用占位支持之前，如下先决条件需要知道：
 
-需要一个数据集大小是确定的：通过Room持久库获取的DataSource可以有效的确定它们的数量。如果你正在使用一个本地存储解决方案或者仅仅通过网路数据架构，那很可能无法确定你的数据集的数量。
+    需要一个数据集大小是确定的：通过Room持久库获取的DataSource可以有效的确定它们的数量。如果你正在使用一个本地存储解决方案或者仅仅通过网路数据架构，那很可能无法确定你的数据集的数量。
 
-需要Adapter触发未加载数据的加载：Adapter或者已存在的机制用于处理null items的情形。例如，当你bind数据到一个ViewHolder，你需要提供默认值给未加载的数据。
+    需要Adapter触发未加载数据的加载：Adapter或者已存在的机制用于处理null items的情形。例如，当你bind数据到一个ViewHolder，你需要提供默认值给未加载的数据。
 
-需要每个item有相同的view大小：如果对于社交网络更新（例如：聊天界面）item的大小依赖于内容。强烈建议你关掉placeholders功能。
+    需要每个item有相同的view大小：如果对于社交网络更新（例如：聊天界面）item的大小依赖于内容。强烈建议你关掉placeholders功能。
 
 3. Paging配置可以通过如下属性设置完成：
 
@@ -112,7 +115,7 @@ LiveData<PagedList<Concert>> concertList =
 
 4. 选择正确的数据源类型
 
-使用DataSource定义你需要提取分页的数据源。根据使用场景使用的不同使用它不同的子类，如下
+   使用DataSource定义你需要提取分页的数据源。根据使用场景使用的不同使用它不同的子类，如下
 
 a. 使用PageKeyDataSource，让你加载的页面插入到下一个或者以前的key,例如：例如：你要从网络获取社交媒体的帖子，你就需要通过nextPage加载到后续的加载中。
 
