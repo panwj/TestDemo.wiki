@@ -106,4 +106,9 @@ startForeground from pid=6175, uid=10189 requires android.permission.FOREGROUND_
 * 在未首先获得 READ_CALL_LOG 权限的情况下，除了应用的用例需要的其他权限之外，运行于 Android 9.0 上的应用无法读取电话号码或手机状态。
 
 * 与来电和去电关联的电话号码可在手机状态广播（比如来电和去电的手机状态广播）中看到，并可通过 PhoneStateListener 类访问。 但是，如果没有 READ_CALL_LOG 权限，则 PHONE_STATE_CHANGED 广播和 PhoneStateListener“提供的电话号码字段为空”。
+
+
+### 7. target 28 , gradle 4.6
+
+参考链接https://blog.csdn.net/jjzhoujun2010/article/details/89647738
  
