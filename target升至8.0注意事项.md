@@ -371,5 +371,112 @@ Android O 之前，申请一个子权限(如写外部存储权限)，会自动�
 Android O 修复了这个错误。在 Android O 上，申请一个子权限，组内其他子权限不会自动获取，需要再次申请才能使用。但不会弹出系统的权限申请框，将被自动批准。
 
 
+## 8, 错误
+
+### java.lang.NoClassDefFoundError: Failed resolution of: Lorg/apache/http/ProtocolVersion; Caused by: java.lang.ClassNotFoundException: Didn't find class "org.apache.http.ProtocolVersion"
+
+原因：
+
+https://issuetracker.google.com/issues/79478779
+
+解决办法：
+
+在AndroidManifest.xml文件中<Application>标签里面加入
+
+````java
+<uses-library android:name="org.apache.http.legacy" android:required="false"/>
+````
+
+## 9, 错误
+
+###  java.lang.SecurityException: Failed to find provider ** for user 0; expected to find a valid ContentProvider for this authority
+
+原因：
+
+target到android8.0之后对ContentResolver.notifyChange() 以及 registerContentObserver(Uri, boolean, ContentObserver)做了限制 
+
+解决办法：
+
+参考：  https://medium.com/@egemenhamutcu/fixing-securityexception-requiring-a-valid-contentprovider-on-android-8-1110d840522
+
+简单来说解决的办法就是创建一个contentprovider，并在AndroidManifest里面注册的provider的authority声明为registerContentObserver中uri的authority就可以了。
+
+````java
+<provider
+        android:name=".download.DownloadUriProvider"
+        android:authorities="${applicationId}"
+        android:enabled="true"
+        android:exported="false"/>
+````
+
+````java
+public class DownloadUriProvider extends ContentProvider {
+    public DownloadUriProvider() {
+    }
+
+    @Override
+    public int delete(Uri uri, String selection, String[] selectionArgs) {
+        return 0;
+    }
+
+    @Override
+    public String getType(Uri uri) {
+        return null;
+    }
+
+    @Override
+    public Uri insert(Uri uri, ContentValues values) {
+        return null;
+    }
+
+    @Override
+    public boolean onCreate() {
+        return true;
+    }
+
+    @Override
+    public Cursor query(Uri uri, String[] projection, String selection,
+                        String[] selectionArgs, String sortOrder) {
+        return null;
+    }
+
+    @Override
+    public int update(Uri uri, ContentValues values, String selection,
+                      String[] selectionArgs) {
+        return 0;
+    }
+}
+````
+
+## 10, 错误
+
+### 无法通过“application/vnd.android.package-archive” action安装应用
+
+原因：
+
+targetsdkversion大于25必须声明REQUEST_INSTALL_PACKAGES权限，见官方说明：
+REQUEST_INSTALL_PACKAGES
+
+解决办法:
+
+在AndroidManifest中加入
+
+````java
+<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+````
+
+## 11, 错误
+
+### java.lang.RuntimeException: Unable to start activity ComponentInfo{xxxActivity}: java.lang.IllegalStateException: Only fullscreen opaque activities can request orientation
+
+原因：
+
+参考： https://zhuanlan.zhihu.com/p/32190223
+
+targetsdk26以上，对于透明主题的activity不能够通过manifest设定android:screenOrientation。
+
+解决办法：
+
+检查报错的Activity是否在AndroidManifest中声明了android:screenOrientation，若有需要将其去除。
 
 以上结论均为亲测后总结，如有疑问欢迎讨论！！！
