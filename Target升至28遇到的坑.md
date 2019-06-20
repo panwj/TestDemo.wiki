@@ -2,12 +2,12 @@
 
 问题原因：
 
-   ((TelephonyManager) getActivity().getSystemService(Context.TELEPHONY_SERVICE)).getDeviceId()
+    ((TelephonyManager) getActivity().getSystemService(Context.TELEPHONY_SERVICE)).getDeviceId()
 获得设备ID，会返回空值(targetSDK<=P)或者报错(targetSDK==Q)。且官方所说的READ_PRIVILEGED_PHONE_STATE权限只提供给系统app，所以这个方法算是废了。
  
 解决方案：
 
-   由于唯一标识符权限的更改会导致android.os.Build.getSerial()返回unknown,但是由于m_szDevIDShort是由硬件信息拼出来的，所以仍然保证了UUID的唯一性和持久性。参考代码如下：
+    由于唯一标识符权限的更改会导致android.os.Build.getSerial()返回unknown,但是由于m_szDevIDShort是由硬件信息拼出来的，所以仍然保证了UUID的唯一性和持久性。参考代码如下：
 
 ````java
 
@@ -62,3 +62,23 @@ return new UUID(m_szDevIDShort.hashCode(), serial.hashCode()).toString();
 }
 
 ````
+
+### 2. 前台服务
+
+抛出 SecurityException 异常：
+
+```
+Caused by: java.lang.SecurityException: Permission Denial: 
+startForeground from pid=6175, uid=10189 requires android.permission.FOREGROUND_SERVICE
+```
+
+问题原因：
+
+    在 Android 9.0 中，应用在使用前台服务之前必须先申请 FOREGROUND_SERVICE 权限，否则就会抛出 SecurityException 异常。
+
+解决方案：
+
+在 AndroidManifest文件中加入：
+```
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+```
