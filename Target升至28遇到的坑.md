@@ -110,5 +110,133 @@ startForeground from pid=6175, uid=10189 requires android.permission.FOREGROUND_
 
 ### 7. target 28 , gradle 4.6
 
-参考链接https://blog.csdn.net/jjzhoujun2010/article/details/89647738
+参考链接：
+
+https://blog.csdn.net/jjzhoujun2010/article/details/89647738
+
+
+### 8. 以 API 级别 28+ 为目标的应用
+
+参考链接：
+
+http://docs.itop.qq.com/reference2/Help/targetapi28.html
+
+https://developer.android.com/about/versions/pie/android-9.0-changes-28
+
+
+### 9. java.lang.NoClassDefFoundError: Failed resolution of: Lorg/apache/http/ProtocolVersion; Caused by: java.lang.ClassNotFoundException: Didn't find class "org.apache.http.ProtocolVersion"
+
+问题原因
+
+https://issuetracker.google.com/issues/79478779
+
+解决方案：
+
+在AndroidManifest.xml文件中<Application>标签里面加入
+
+````java
+<uses-library android:name="org.apache.http.legacy" android:required="false"/>
+````
+
+### 10. java.io.IOException: Cleartext HTTP traffic to xxx not permitted
+
+问题原因：
+
+从Android 6.0开始引入了对Https的推荐支持，与以往不同，Android P的系统上面默认所有Http的请求都被阻止了。
+
+````java
+<application android:usesCleartextTraffic=["true" | "false"]>
+````
+
+原本这个属性的默认值从true改变为false
+
+解决方案:
+
+解决的办法简单来说可以通过在AnroidManifest.xml中的application显示设置
+
+````java
+<application android:usesCleartextTraffic="true">
+````
+
+更为根本的解决办法是修改应用程序中Http的请求为Https，当然这也需要服务端的支持。
+
+
+### 11.  java.lang.SecurityException: Failed to find provider ** for user 0; expected to find a valid ContentProvider for this authority
+
+问题原因：
+
+target到android8.0之后对ContentResolver.notifyChange() 以及 registerContentObserver(Uri, boolean, ContentObserver)做了限制
+
+官方解释在这里 ： https://developer.android.com/about/versions/oreo/android-8.0-changes#ccn
+
+解决方案：
+
+简单来说解决的办法就是创建一个contentprovider，并在AndroidManifest里面注册的provider的authority声明为registerContentObserver中uri的authority就可以了。
+
+参考：https://medium.com/@egemenhamutcu/fixing-securityexception-requiring-a-valid-contentprovider-on-android-8-1110d840522
+
+````java
+<provider
+        android:name=".download.DownloadUriProvider"
+        android:authorities="${applicationId}"
+        android:enabled="true"
+        android:exported="false"/>
+````
+
+````java
+public class DownloadUriProvider extends ContentProvider {
+    public DownloadUriProvider() {
+    }
+
+    @Override
+    public int delete(Uri uri, String selection, String[] selectionArgs) {
+        return 0;
+    }
+
+    @Override
+    public String getType(Uri uri) {
+        return null;
+    }
+
+    @Override
+    public Uri insert(Uri uri, ContentValues values) {
+        return null;
+    }
+
+    @Override
+    public boolean onCreate() {
+        return true;
+    }
+
+    @Override
+    public Cursor query(Uri uri, String[] projection, String selection,
+                        String[] selectionArgs, String sortOrder) {
+        return null;
+    }
+
+    @Override
+    public int update(Uri uri, ContentValues values, String selection,
+                      String[] selectionArgs) {
+        return 0;
+    }
+}
+
+````
+
+### 12. java.lang.RuntimeException: Unable to start activity ComponentInfo{xxxActivity}: java.lang.IllegalStateException: Only fullscreen opaque activities can request orientation
+
+问题原因：
+
+targetsdk26以上，对于透明主题的activity不能够通过manifest设定android:screenOrientation。
+
+具体分析见这里 ： https://zhuanlan.zhihu.com/p/32190223
+
+解决方案：
+
+检查报错的Activity是否在AndroidManifest中声明了android:screenOrientation，若有需要将其去除。
+
+
+### 13. 适配 checklist
+
+参考链接：  https://www.jianshu.com/p/89ae79af3999
  
