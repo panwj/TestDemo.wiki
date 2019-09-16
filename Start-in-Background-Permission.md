@@ -84,8 +84,12 @@ private void openOpsSettings() {
 经过测试，android 10的设置中没有找到start in background权限的设置开关，但是在android 10上后台是不能启动activity的，以上提供的判断start in background权限是否开启，目前只适用与小米，那么android 10设备怎么做才能在后台启动activity呢？
 
 我们首先需要明白以下两个点：
-1. Go 设备上的 SYSTEM_ALERT_WINDOW
+
+点一：
+Go 设备上的 SYSTEM_ALERT_WINDOW
 在 Android Q（Go 版本）设备上运行的应用无法获得 SYSTEM_ALERT_WINDOW 权限。这是因为绘制叠加层窗口会使用过多的内存，这对低内存 Android 设备的性能十分有害。
+
 如果 Go 设备上的应用发送具有 ACTION_MANAGE_OVERLAY_PERMISSION 操作的 intent，则系统会自动拒绝此请求，并将用户转到设置屏幕，上面会显示不允许授予此权限，原因是它会减慢设备的运行速度。如果 Go 设备上的应用调用 Settings.canDrawOverlays()，则此方法始终返回 false。同样，这些限制不适用于在设备升级到 Android Q 之前便已收到 SYSTEM_ALERT_WINDOW 权限的应用。
+
 带来的问题：
 android Q(go版本)，将无法显示悬浮菜单
