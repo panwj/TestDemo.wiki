@@ -5,8 +5,9 @@
 
 ### 小米机型解决方案
     我们可以判断是否开起了start in background权限，如果没有开启，跳转到相应的界面进行授权，这时需要注意一个问题，小米的有些机型start in background权限授予界面是单独的一个页面，有的则是在应用详情页面，所以，对于跳转授权的页面我们需要适配一下， 具体如下：
-  
-    判断是否授予start in background的方法如下：
+
+
+判断是否授予start in background的方法如下：
 ````java
 public static boolean canBackgroundStart(Context context) {
         try {
