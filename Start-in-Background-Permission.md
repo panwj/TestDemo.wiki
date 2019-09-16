@@ -3,6 +3,8 @@
 ### 关于小米手机后台弹activity
 在小米手机的应用权限管理中有一个“后台弹出界面权限”，该项权限会限制当APP处在后台时弹出Activity的动作，该权限在某些机型上是默认关闭的， 如果不给权限的情况下在后台启动activity，会无反应，且在日志中会有 ‘ExtraActivityManagerService: MIUILOG- Permission Denied Activity’提示
 
+关于小米设备后台启动activity比较好的链接：https://juejin.im/post/5d328ce3e51d454fbf540aad
+
 ### 小米机型解决方案
 我们可以判断是否开起了start in background权限，如果没有开启，跳转到相应的界面进行授权，这时需要注意一个问题，小米的有些机型start in background权限授予界面是单独的一个页面，有的则是在应用详情页面，所以，对于跳转授权的页面我们需要适配一下， 具体如下：
 
@@ -93,3 +95,15 @@ Go 设备上的 SYSTEM_ALERT_WINDOW
 
 带来的问题：
 android Q(go版本)，将无法显示悬浮菜单
+
+点二：
+后台启动activity
+
+小米： 在授权页面有一个start in background的授权条目，只有授予了权限才能在后台启动activity
+pixel: android 10, 在设置或者其他页面没找到相关权限的地方，按照官网提示，setting--->开发者选项中也没有找到限制后台启动的选项，经过测试发现，如果没有授予显示在应用上层（display pop-up window）的权限, 在后台无法启动页面，但授予权限后在后台可以启动activity，且在日志中有如下提示：Background activity start for screen.recorder allowed because SYSTEM_ALERT_WINDOW permission is granted.
+
+ps1: 结合1, android Q(go版本)，新安装应用或者升级上来的但不具有display pop-up window权限的应用，无法跳转到ACTION_MANAGE_OVERLAY_PERMISSION授权页面，因此无法开启该权限，所以在android Q(go版本)无法在后台弹出activity, 且无法使用悬浮窗
+
+ps2:android Q在后台弹出activity会有该log：
+Background activity start for screen.recorder allowed because SYSTEM_ALERT_WINDOW permission is granted.
+
