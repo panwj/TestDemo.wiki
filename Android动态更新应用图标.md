@@ -27,7 +27,7 @@ default标签：
     android:enabled="true"
     android:icon="@mipmap/ic_launcher"
     android:label="@string/app_name"
-    android:targetActivity="com.applock.security.app.module.adsplash.AdSplashActivity" >
+    android:targetActivity="com.applock.security.app.MainActivity" >
     <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
