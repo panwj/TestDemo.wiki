@@ -21,7 +21,7 @@ public void setWebViewPath() {
 ```
 遗憾的是，经过上面的代码优化后，仍然还有该问题，最终尝试按掘金上的一篇文章（有效解决WebView多进程崩溃（续））提到的解决方案做了处理，经过一段时间观察，统计平台里没有再出现该WebView错误。
 
-注意事项
+**注意事项**
 
 如果项目引入一些第三方sdk(比如google广告sdk), 那么这些第三方sdk可能会引入该WebView问题，尤其需要注意对不同进程下的WebView设置不同数据目录的操作需要放到所有sdk初始化前，这里建议放到Application attach时（attachBaseContext(Context base)方法里，因为attachBaseContext()方法调用时机早于ContentProvider onCreate()，ContentProvider onCreate()早于Application onCreate(), 而一些第三方的sdk初始化可能在ContentProvider里)。
 
